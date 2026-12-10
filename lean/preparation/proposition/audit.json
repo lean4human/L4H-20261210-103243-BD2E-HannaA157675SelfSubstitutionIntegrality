@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Rational formal power series have a coefficient in each natural degree, beginning at degree zero.",
+      "clause": "rational-formal-series",
+      "conclusion": "The domain is shared by the required existing solution and by every solution tested for integer coefficients.",
+      "definitions": "The manuscript ring of formal series over the rationals is the type PowerSeries ℚ in the solution predicate.",
+      "dependencies": "The domain uses the ordinary PowerSeries type over ℚ from the Mathlib import in the frozen target.",
+      "hypotheses": "A candidate is subject to the displayed formal power series identity. The same rational type occurs in both quantifiers.",
+      "nonvacuity": "The target requires a witness in this very domain and then applies the coefficient condition to all solutions in it.",
+      "quantifiers": "Every candidate series in either conjunct ranges over ordinary univariate formal power series over the rationals.",
+      "scope_and_credit": "The domain formalizes the generating function in the name field of Hanna’s A157675, with rational arithmetic in its exponent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index starts at one and the monomial factors make the exponent constant zero, so the equation also fixes the solution constant coefficient to one.",
+      "clause": "self-substitution-equation",
+      "conclusion": "Solves asserts that the input series equals the formal exponential of exactly the exponent in the displayed equation.",
+      "definitions": "Rescaling by the nth power of two represents A evaluated at the dilated variable. Taking its nth power gives the numerator series before shifting its degree.",
+      "dependencies": "The solution predicate uses Mathlib’s rescaling and formal exponential substitution together with the frozen coefficientwise logSum definition.",
+      "hypotheses": "The exponent has constant coefficient zero, so composition with the formal exponential is defined coefficientwise in the rational ring.",
+      "nonvacuity": "The existence conjunct uses this same Solves predicate as its witness condition and the universal clause uses it as its antecedent.",
+      "quantifiers": "For each rational series the fixed-point identity denotes equality of whole formal series, hence equality in every coefficient.",
+      "scope_and_credit": "This is Hanna’s fixed dilation in the A157675 name field. The A163921 comment also identifies A157675 as the powers-of-two example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When d is zero the interval is empty, so the constructed exponent has zero constant coefficient and the formal exponential is defined.",
+      "clause": "finite-degree-sum",
+      "conclusion": "The Lean coefficient constructor gives exactly the degree-d coefficient of the formal exponent described in the manuscript.",
+      "definitions": "Multiplication by x to the nth power shifts the required coefficient to degree d minus n. Division by the rational cast of n implements the denominator.",
+      "dependencies": "Finset.Icc, the coefficient function and PowerSeries.mk implement the finite coefficient sum in the frozen definition.",
+      "hypotheses": "The lower endpoint ensures a positive divisor, and the upper endpoint ensures natural subtraction agrees with the intended degree shift.",
+      "nonvacuity": "At positive degrees the interval contains the contributing indices. For d equal to one it already contains the n-equals-one term.",
+      "quantifiers": "For each natural degree d, the finite sum uses each natural index n in the closed interval from one through d.",
+      "scope_and_credit": "The coefficientwise construction expresses the positive-index monomial sum in Hanna’s A157675 equation for ordinary formal power series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A witness satisfies equality in degree zero as part of the full series identity, which requires its constant coefficient to be one.",
+      "clause": "rational-solution-existence",
+      "conclusion": "There is a rational formal power series whose substitution into the right side reproduces itself.",
+      "definitions": "A witness is a series satisfying the same HannaA157675.Solves predicate defined by the displayed exponential identity.",
+      "dependencies": "The existence clause references the frozen Solves predicate and therefore uses its stated exponential and coefficientwise sum.",
+      "hypotheses": "The existence claim is unconditional for the fixed dilation sequence in A157675 and uses the given rational formal domain.",
+      "nonvacuity": "This conjunct is the explicit nonemptiness obligation for the solution set to which the integrality implication applies.",
+      "quantifiers": "The first conjunct is an existential quantifier over rational formal power series.",
+      "scope_and_credit": "Existence makes explicit the generating function presupposed by Hanna’s A157675 name field and used in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree binder is the full natural-number type and includes degree zero, consistent with the zero offset in A157675.",
+      "clause": "all-solutions-all-degrees-integral",
+      "conclusion": "Every coefficient of every solution is an integer, matching the first comment’s conjecture that the sequence consists entirely of integers.",
+      "definitions": "The coefficient of x to the power d is coeff d A, and membership in the integers is expressed as equality to the rational cast of z.",
+      "dependencies": "The integrality clause uses rational coefficients and the integer-to-rational cast in the frozen target, with the fixed solution predicate as antecedent.",
+      "hypotheses": "The only antecedent in this conjunct is satisfaction of the same fixed formal equation by the rational series.",
+      "nonvacuity": "The existence conjunct ensures at least one solution lies in the range of this universal implication.",
+      "quantifiers": "For every rational series satisfying Solves and every natural degree d, the target quantifies an integer witness z.",
+      "scope_and_credit": "Credit for the integrality conjecture goes to Hanna’s first A157675 comment. The fixed TrureTuring result proves the two conjuncts of the target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ebf97f9dde06cc1bf5827b561a7affcd9baa5a783ae17118ba03aad7c35eb952",
+  "repository": "lean4human/L4H-20261210-103243-BD2E-HannaA157675SelfSubstitutionIntegrality",
+  "reviewer_operation": "site-review-8t-__kV59GCd-8luqRvzmlQrWGK3urQvF5gXgqpwr0I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "A157675’s name field gives the full formal equation, its first comment supplies the all-coefficients integrality assertion, and its offset begins at degree zero. The frozen manuscript records the rational formal domain, the explicit existence obligation, the coefficientwise definition of the exponent and the universal integrality consequence. The Lean target represents each obligation and applies both conjuncts to the same fixed equation. The separate A163921 comment identifies this specialization and states its own general conditional conjecture.",
+  "source_digest": "d7455efb6a168665f2e1e2ad3ff4be1b59459f35e13d5860cc88d47e88df7efc",
+  "target_id": "proposition"
+}

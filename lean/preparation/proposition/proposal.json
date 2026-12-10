@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work in the ring $\\mathbb{Q}[[x]]$ of ordinary formal power series.",
+      "id": "rational-formal-series",
+      "lean_fragment": "def HannaA157675.Solves (A : PowerSeries ℚ) : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA(x)=\\exp\\!\\left(\\sum_{n\\ge 1} A(2^n x)^n\\frac{x^n}{n}\\right).\n$$",
+      "id": "self-substitution-equation",
+      "lean_fragment": "A = (exp ℚ).subst (HannaA157675.logSum A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each degree $d$, only the terms with $1\\le n\\le d$ contribute to the coefficient of degree $d$ in the exponent. The exponent has zero constant term, so the formal exponential is defined.",
+      "id": "finite-degree-sum",
+      "lean_fragment": "noncomputable def HannaA157675.logSum (A : PowerSeries ℚ) : PowerSeries ℚ :=\n  mk fun d =>\n    ∑ n ∈ Finset.Icc 1 d, coeff (d - n) (rescale ((2 : ℚ) ^ n) A ^ n) / (n : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the equation below has a solution in $\\mathbb{Q}[[x]]$",
+      "id": "rational-solution-existence",
+      "lean_fragment": "(∃ A : PowerSeries ℚ, HannaA157675.Solves A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every solution and every $d\\ge 0$, the coefficient $[x^d]A(x)$ lies in $\\mathbb{Z}$.",
+      "id": "all-solutions-all-degrees-integral",
+      "lean_fragment": "    ∀ A : PowerSeries ℚ, HannaA157675.Solves A →\n      ∀ d : ℕ, ∃ z : ℤ, coeff d A = (z : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a8c405ce30356673daf3139a61fc10d667178fa8",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for existence over the rational formal power series ring and an integer witness for every coefficient of every solution, including degree zero.",
+      "credit": "The original conjecture is due to Paul D. Hanna in the first comment of OEIS A157675. The archived internal revision dates from 30 March 2012. The fixed TrureTuring result supplies a later formal proof of the submitted proposition.",
+      "motivation": "Hanna asks whether the ordinary generating series has integer coefficients even though its fixed-point equation uses rational denominators in the exponent and in its formal exponential.",
+      "statement": "Show that the equation below has a solution in $\\mathbb{Q}[[x]]$ and that every solution $A(x)$ has integer coefficients. In other words, for every solution and every $d\\ge 0$, the coefficient $[x^d]A(x)$ lies in $\\mathbb{Z}$.",
+      "title": "Hanna’s self-substitution integrality conjecture for OEIS A157675"
+    },
+    "zh": {
+      "contribution": "目标要求在有理形式幂级数环中给出一个解，并对每个解的每个次数给出整数系数的见证，次数范围包含零。",
+      "credit": "原猜想出自 Paul D. Hanna 在 OEIS A157675 中的第一条评论，存档的内部第 2 版日期为 2012 年 3 月 30 日。固定的 TrureTuring 声明随后给出了该命题的形式化证明。",
+      "motivation": "Hanna 的方程在指数的求和项与形式指数的展开中都涉及有理数除法。猜想问所得普通生成级数的系数是否全为整数。",
+      "statement": "证明下述方程在 $\\mathbb{Q}[[x]]$ 中有解，并且每个解 $A(x)$ 的所有系数都是整数。也就是说，对每个解和每个 $d\\ge 0$，都有 $[x^d]A(x)\\in\\mathbb{Z}$。",
+      "title": "Hanna 的 OEIS A157675 自代入整性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-103243-BD2E-HannaA157675SelfSubstitutionIntegrality",
+  "review_scope": {
+    "boundary_cases": "At degree zero the exponent sum is empty and the exponential has constant coefficient one. The integrality conclusion explicitly ranges over degree zero as well as all positive degrees.",
+    "correspondence": {
+      "conclusion": "The first conjunct supplies a rational formal solution. The second asserts that for every rational formal solution and every natural degree there is an integer whose rational cast equals the coefficient.",
+      "correspondence": "The rescaling factor is the rational power of two at each positive index. The exponent uses the outer power at the same index and the degree shift and division implement the monomial factor divided by that index.",
+      "definitions": "For each degree, the Lean exponent extracts a shifted coefficient of the power of a rescaled series and divides by the positive index. Substitution into the formal exponential defines the fixed-point equation.",
+      "hypotheses": "The coefficient field is rational and the integrality implication assumes only that the series solves the stated equation. At each degree the exponent uses precisely the contributing positive indices.",
+      "reviewer": "site-review-8t-__kV59GCd-8luqRvzmlQrWGK3urQvF5gXgqpwr0I",
+      "scope": "The target covers Hanna’s A157675 conjecture for the fixed dilation sequence of powers of two. A163921 states the general conditional conjecture as a separate question.",
+      "source_statement": "The archived name field of A157675 gives the self-substitution equation and the first comment conjectures integer coefficients throughout. The manuscript makes existence and the universal coefficient conclusion explicit."
+    },
+    "dependencies": "The source transcription uses Mathlib’s formal power series operations for coefficient extraction, rescaling, and exponential substitution. The fixed upstream theorem supplies the separate proof citation.",
+    "domains": "The ambient ring is the ordinary univariate formal power series ring over the rationals, the indices and degrees are natural numbers, and coefficient witnesses lie in the integers.",
+    "nonvacuity": "The existence conjunct requires a rational formal fixed point of the same equation used in the integrality implication. The statement therefore requires an actual solution.",
+    "preparer": "site-publication-a8c405ce30356673daf3139a61fc10d667178fa8",
+    "reviewer": "site-review-8t-__kV59GCd-8luqRvzmlQrWGK3urQvF5gXgqpwr0I",
+    "source_sha256": "d7455efb6a168665f2e1e2ad3ff4be1b59459f35e13d5860cc88d47e88df7efc",
+    "target_digest": "c4113f73b766b9dc1ecd4ea0682315af553a7c2b4deeb53057f5871cca69532b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A157675, internal revision #2 (30 March 2012), first %C comment, “Conjectured to consist entirely of integers.” The %N line gives the defining equation, and %O starts the series in degree zero.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is credited in the A157675 author field dated 6 March 2009, and the conjecture is present in the fixed OEIS revision of 30 March 2012. TrureTuring’s cited Lean theorem proves that the equation has a rational formal solution and that every such solution has integer coefficients in all degrees.",
+    "revision": "a8c405ce30356673daf3139a61fc10d667178fa8",
+    "sha256": "d7455efb6a168665f2e1e2ad3ff4be1b59459f35e13d5860cc88d47e88df7efc"
+  },
+  "source_digest": "d7455efb6a168665f2e1e2ad3ff4be1b59459f35e13d5860cc88d47e88df7efc",
+  "sources": {
+    "README.md": {
+      "sha256": "d7455efb6a168665f2e1e2ad3ff4be1b59459f35e13d5860cc88d47e88df7efc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\nopen scoped BigOperators\n\n/-- The coefficientwise sum in the exponent of Hanna's equation. -/\nnoncomputable def HannaA157675.logSum (A : PowerSeries ℚ) : PowerSeries ℚ :=\n  mk fun d =>\n    ∑ n ∈ Finset.Icc 1 d, coeff (d - n) (rescale ((2 : ℚ) ^ n) A ^ n) / (n : ℚ)\n\n/-- The generating equation in OEIS A157675. -/\ndef HannaA157675.Solves (A : PowerSeries ℚ) : Prop :=\n  A = (exp ℚ).subst (HannaA157675.logSum A)\n\n/-- The equation has a rational formal solution and every solution is integral. -/\ndef wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℚ, HannaA157675.Solves A) ∧\n    ∀ A : PowerSeries ℚ, HannaA157675.Solves A →\n      ∀ d : ℕ, ∃ z : ℤ, coeff d A = (z : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "c4113f73b766b9dc1ecd4ea0682315af553a7c2b4deeb53057f5871cca69532b"
+  },
+  "target_id": "proposition"
+}
