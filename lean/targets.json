@@ -24,6 +24,30 @@
           "value": "这一猜想考察递归确定的级数系数能否消去全部分母。方程在指数的求和项与形式指数的展开中都用到了有理数除法。"
         }
       },
+      "review": {
+        "boundary_cases": "At degree zero the exponent sum is empty and the exponential has constant coefficient one. The integrality conclusion explicitly ranges over degree zero as well as all positive degrees.",
+        "correspondence": {
+          "conclusion": "The first conjunct supplies a rational formal solution. The second asserts that for every rational formal solution and every natural degree there is an integer whose rational cast equals the coefficient.",
+          "correspondence": "The rescaling factor is the rational power of two at each positive index. The exponent uses the outer power at the same index and the degree shift and division implement the monomial factor divided by that index.",
+          "definitions": "For each degree, the Lean exponent extracts a shifted coefficient of the power of a rescaled series and divides by the positive index. Substitution into the formal exponential defines the fixed-point equation.",
+          "hypotheses": "The coefficient field is rational and the integrality implication assumes only that the series solves the stated equation. At each degree the exponent uses precisely the contributing positive indices.",
+          "reviewer": "site-review-8t-__kV59GCd-8luqRvzmlQrWGK3urQvF5gXgqpwr0I",
+          "scope": "The target covers Hanna’s A157675 conjecture for the fixed dilation sequence of powers of two. A163921 states the general conditional conjecture as a separate question.",
+          "source_statement": "The archived name field of A157675 gives the self-substitution equation and the first comment conjectures integer coefficients throughout. The manuscript makes existence and the universal coefficient conclusion explicit."
+        },
+        "dependencies": "The source transcription uses Mathlib’s formal power series operations for coefficient extraction, rescaling, and exponential substitution. The fixed upstream theorem supplies the separate proof citation.",
+        "domains": "The ambient ring is the ordinary univariate formal power series ring over the rationals, the indices and degrees are natural numbers, and coefficient witnesses lie in the integers.",
+        "evidence": {
+          "audit_sha256": "c13468c09f94e23df2c532e50c857c22adb60e08dd04370fe468f519848c3992",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ebf97f9dde06cc1bf5827b561a7affcd9baa5a783ae17118ba03aad7c35eb952"
+        },
+        "nonvacuity": "The existence conjunct requires a rational formal fixed point of the same equation used in the integrality implication. The statement therefore requires an actual solution.",
+        "preparer": "site-publication-a8c405ce30356673daf3139a61fc10d667178fa8",
+        "reviewer": "site-review-8t-__kV59GCd-8luqRvzmlQrWGK3urQvF5gXgqpwr0I",
+        "source_sha256": "d7455efb6a168665f2e1e2ad3ff4be1b59459f35e13d5860cc88d47e88df7efc",
+        "target_digest": "c4113f73b766b9dc1ecd4ea0682315af553a7c2b4deeb53057f5871cca69532b"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "a8c405ce30356673daf3139a61fc10d667178fa8",
         "sha256": "d7455efb6a168665f2e1e2ad3ff4be1b59459f35e13d5860cc88d47e88df7efc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c4113f73b766b9dc1ecd4ea0682315af553a7c2b4deeb53057f5871cca69532b"
     }
   }
