@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-103243-BD2E-HannaA157675SelfSubstitutionIntegrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that the equation below has a solution in $\\mathbb{Q}[[x]]$ and that every solution $A(x)$ has integer coefficients. In other words, for every solution and every $d\\ge 0$, the coefficient $[x^d]A(x)$ lies in $\\mathbb{Z}$.",
+          "title": "Hanna’s self-substitution integrality conjecture for OEIS A157675",
+          "value": "The conjecture asks whether all denominators disappear from the recursively defined series, even though the equation uses rational division both in its exponent and in the formal exponential."
+        },
+        "zh": {
+          "statement": "证明下述方程在 $\\mathbb{Q}[[x]]$ 中有解，并且每个解 $A(x)$ 的所有系数都是整数。也就是说，对每个解和每个 $d\\ge 0$，都有 $[x^d]A(x)\\in\\mathbb{Z}$。",
+          "title": "Hanna 的 OEIS A157675 自代入整性猜想",
+          "value": "这一猜想考察递归确定的级数系数能否消去全部分母。方程在指数的求和项与形式指数的展开中都用到了有理数除法。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A157675, internal revision #2 (30 March 2012), first %C comment, “Conjectured to consist entirely of integers.” The %N line gives the defining equation, and %O starts the series in degree zero.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna is credited in the A157675 author field dated 6 March 2009, and the conjecture is present in the fixed OEIS revision of 30 March 2012. TrureTuring’s cited Lean theorem proves that the equation has a rational formal solution and that every such solution has integer coefficients in all degrees.",
+        "revision": "a8c405ce30356673daf3139a61fc10d667178fa8",
+        "sha256": "d7455efb6a168665f2e1e2ad3ff4be1b59459f35e13d5860cc88d47e88df7efc"
+      },
+      "state": "preparing",
+      "target_digest": "c4113f73b766b9dc1ecd4ea0682315af553a7c2b4deeb53057f5871cca69532b"
+    }
+  }
 }
